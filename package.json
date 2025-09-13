@@ -1,0 +1,108 @@
+{
+  "name": "node-process-manager",
+  "version": "1.0.0",
+  "description": "CLI tool to manage Node.js processes interactively with web GUI",
+  "main": "index.js",
+  "type": "module",
+  "bin": {
+    "node-process-manager": "index.js",
+    "npm": "index.js"
+  },
+  "homepage": "https://github.com/yourusername/node-process-manager",
+  "scripts": {
+    "start": "node index.js",
+    "start:web": "node web-gui.js",
+    "build": "node build.js",
+    "build:simple": "mkdir -p dist && cp node-process-manager.sh dist/ && cp node-process-manager.bat dist/ && chmod +x dist/node-process-manager.sh",
+    "build:win": "if exist node-process-manager.bat copy node-process-manager.bat dist\\",
+    "build:mac": "mkdir -p dist && cp node-process-manager.sh dist/node-process-manager && chmod +x dist/node-process-manager",
+    "build:linux": "mkdir -p dist && cp node-process-manager.sh dist/node-process-manager && chmod +x dist/node-process-manager",
+    "build:all": "npm run build:simple",
+    "installer": "npm run installer:simple",
+    "installer:win": "if exist create-installer.bat (call create-installer.bat) else (echo Windows installer script not found)",
+    "installer:mac": "echo macOS installer not implemented yet",
+    "installer:linux": "if [ -f create-installer.sh ]; then bash create-installer.sh; else echo Linux installer script not found; fi",
+    "installer:simple": "node build.js",
+    "installer:win-simple": "if exist create-installer.bat (call create-installer.bat) else (echo Windows installer script not found)",
+    "installer:unix-simple": "if [ -f create-installer.sh ]; then bash create-installer.sh; else echo Linux installer script not found; fi",
+    "dist": "npm run build:all && npm run installer",
+    "dist:simple": "npm run build:simple && npm run installer:simple",
+    "clean": "rm -rf dist/ build/ installers/ *.exe *.dmg *.AppImage *.nsi",
+    "dev": "node --watch index.js",
+    "test": "echo \"No tests specified\" && exit 0",
+    "setup": "./setup.sh",
+    "setup:win": "if exist setup.bat (call setup.bat) else (echo Windows setup script not found)"
+  },
+  "pkg": {
+    "scripts": [
+      "index.js",
+      "web-gui.js",
+      "public/**/*.js"
+    ],
+    "assets": [
+      "public/**/*",
+      "config.json"
+    ],
+    "outputPath": "dist",
+    "targets": [
+      "node18-win-x64",
+      "node18-macos-x64",
+      "node18-linux-x64"
+    ]
+  },
+  "build": {
+    "appId": "com.nodeprocessmanager.app",
+    "productName": "Node Process Manager",
+    "directories": {
+      "output": "installers"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*",
+      "!build/**/*",
+      "!*.md",
+      "!package-lock.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Node Process Manager"
+    }
+  },
+  "dependencies": {
+    "inquirer": "^9.0.0",
+    "chalk": "^5.3.0",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1",
+    "electron-builder": "^24.13.3"
+  },
+  "author": "Your Name",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/node-process-manager.git"
+  }
+}
